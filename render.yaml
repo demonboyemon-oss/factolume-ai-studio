@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: factolume-ai-studio
+    runtime: docker
+    plan: free
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_EDITOR_MODEL
+        value: gpt-5.6
