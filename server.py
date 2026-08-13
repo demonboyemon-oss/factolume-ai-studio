@@ -6,10 +6,9 @@ from fastapi.staticfiles import StaticFiles
 from openai import OpenAI
 
 BASE=Path(__file__).resolve().parent; OUT=BASE/"renders"; OUT.mkdir(exist_ok=True)
-app=FastAPI(); app.mount("/static",StaticFiles(directory=BASE/"static"),name="static"); app.mount("/renders",StaticFiles(directory=OUT),name="renders")
+app=FastAPI(); ; app.mount("/renders",StaticFiles(directory=OUT),name="renders")
 @app.get("/")
-def home(): return FileResponse(BASE/"static/index.html")
-
+def home(): return FileResponse(BASE/"index.html")
 def ai():
     k=os.getenv("OPENAI_API_KEY")
     if not k: raise RuntimeError("OPENAI_API_KEY is not configured")
